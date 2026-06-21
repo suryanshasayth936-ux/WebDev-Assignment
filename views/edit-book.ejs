@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 500px; margin: 0 auto; }
+        input { display: block; margin-bottom: 15px; padding: 10px; width: 100%; }
+        button { padding: 10px; width: 100%; background: #ffc107; border: none; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="/">← Cancel Edit</a>
+    <h2>Edit Details for: <%= book.BookName %></h2>
+    <form action="/update-book/<%= book._id %>" method="POST">
+        <label>Book Name:</label>
+        <input type="text" name="BookName" value="<%= book.BookName %>" required>
+        
+        <label>Author Name:</label>
+        <input type="text" name="AuthorName" value="<%= book.AuthorName %>" required minlength="3">
+        
+        <label>Category:</label>
+        <input type="text" name="Category" value="<%= book.Category %>">
+        
+        <label>Price (₹):</label>
+        <input type="number" name="Price" value="<%= book.Price %>">
+        
+        <label>Quantity in Stock:</label>
+        <input type="number" name="Quantity" value="<%= book.Quantity %>">
+        
+        <button type="submit">Update Book</button>
+    </form>
+</body>
+</html>

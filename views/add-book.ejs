@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 500px; margin: 0 auto; }
+        input { display: block; margin-bottom: 15px; padding: 10px; width: 100%; }
+        button { padding: 10px; width: 100%; background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <a href="/">← Back to Library</a>
+    <h2>Add a New Book</h2>
+
+    <form action="/add-book" method="POST">
+        <input type="text" name="BookName" placeholder="Book Name" required>
+        <input type="text" name="AuthorName" placeholder="Author Name" required minlength="3">
+        <input type="text" name="Category" placeholder="Category">
+        <input type="number" name="Price" placeholder="Price (₹)">
+        <input type="number" name="Quantity" placeholder="Quantity">
+        <button type="submit">Save Book</button>
+    </form>
+</body>
+</html>

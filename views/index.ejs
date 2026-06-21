@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mirai Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .book-card { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .search-box { background: #e2e8f0; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        button { padding: 8px 12px; cursor: pointer; border: none; border-radius: 3px; color: white; }
+    </style>
+</head>
+<body>
+
+    <h1>📚 Library Management System</h1>
+    <div class="search-box">
+        <form action="/search" method="GET">
+            <input type="text" name="name" placeholder="Search book name..." required style="padding: 8px; width: 60%;">
+            <button type="submit" style="background: #007bff;">Search</button>
+            <a href="/" style="margin-left: 10px;">Clear Search</a>
+        </form>
+    </div>
+
+    <a href="/add-book"><button style="background: #28a745; margin-bottom: 20px;">+ Add a New Book</button></a>
+
+    <h2>Available Books</h2>
+    
+
+    <% if (books.length === 0) { %>
+        <p>No books found.</p>
+    <% } else { %>
+        <% books.forEach(book => { %>
+            <div class="book-card">
+                <strong><%= book.BookName %></strong> by <%= book.AuthorName %> <br>
+                <small>Category: <%= book.Category %> | Price: ₹<%= book.Price %> | Stock: <%= book.Quantity %></small>
+                
+                <div style="margin-top: 10px;">
+                    <a href="/edit-book/<%= book._id %>">
+                        <button style="background: #ffc107; color: black;">Edit</button>
+                    </a>
+                    <form action="/delete-book/<%= book._id %>" method="POST" style="display: inline;">
+                        <button type="submit" style="background: #dc3545;">Delete</button>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    <% } %>
+
+</body>
+</html>
